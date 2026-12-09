@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudos TJSP">
+<meta name="theme-color" content="#fbf9f4">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<title>Estudos TJSP – Escrevente</title>
+<meta name="claude:search" content="Planner de estudos do concurso de Escrevente Técnico Judiciário do TJSP, em tons de verde sálvia e creme. Acompanha teoria estudada, tarefas do dia, sequência de dias, agenda semanal, prazos, cronômetro de foco, notas, simulados e redações. Edital verticalizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf9f4;--card:#fdfcf9;--soft:#f0ede4;--line:#e6e1d5;--tx:#2c2e27;--mut:#77766b;--sage:#7f8769;--dark:#49532f;--bad:#a8453a;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Jost,Futura,"Century Gothic",system-ui,sans-serif}
+.page{max-width:1080px;margin:0 auto;padding:18px 12px 30px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{text-align:center;margin-bottom:16px}
+header h1{font:600 clamp(28px,6vw,56px)/1.1 var(--serif);letter-spacing:.04em;text-transform:uppercase;margin:0;display:flex;justify-content:center;align-items:center;gap:14px}
+.leaf{width:28px;height:50px;fill:none;stroke:#a09677;stroke-width:1.6;flex:none}
+header .leaf:last-child{transform:scaleX(-1)}
+header p{margin:4px 0 0;letter-spacing:.34em;text-transform:uppercase;font-size:12px;color:var(--mut)}
+.shell{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 10px 30px #6b60401a}
+aside{background:var(--sage);border-radius:14px;padding:14px 10px;color:#fff;display:flex;flex-direction:column;gap:6px}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{display:flex;gap:10px;align-items:center;background:none;border:0;color:#fff;text-align:left;padding:10px;border-radius:9px;text-transform:uppercase;font-size:12px;letter-spacing:.05em;white-space:nowrap;flex:none}
+nav button[aria-pressed=true]{background:var(--dark)}
+.motto{text-align:center;margin-top:24px}.motto .leaf{stroke:#e9e4cf}
+.motto div{background:var(--dark);border-radius:10px;padding:16px 8px;margin-top:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-width:0}
+button{cursor:pointer}
+.pri{background:var(--dark);border-color:var(--dark);color:#fff}
+.hero{display:block;width:100%;height:200px;border-radius:14px}
+.hello{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 2px}
+.hello h2{margin:0;font-weight:400;font-size:21px}
+.chip{background:var(--soft);border-radius:10px;padding:8px 14px;display:flex;gap:8px;align-items:center}
+.row{display:grid;gap:12px;margin-bottom:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.row.two{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{display:flex;gap:9px;align-items:center;margin:0 0 10px;font-weight:400;font-size:17px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.card h3 button{margin-left:auto;border:0;background:none;color:var(--mut);font-size:13px;padding:0}
+.big{font:500 44px/1 var(--serif)}
+.mut{color:var(--mut);font-size:13px}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sage);width:0}
+.li{display:flex;gap:10px;align-items:center;padding:6px 0}
+.li span{flex:1;overflow-wrap:anywhere}
+.x{border:0;background:none;color:var(--mut);padding:0 4px}
+.chk{width:20px;height:20px;border-radius:50%;padding:0;flex:none;font-size:12px;line-height:1}
+.chk[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.add{display:flex;gap:6px;margin:8px 0}.add input{flex:1}
+.week{display:flex;justify-content:space-between;margin-top:14px;text-align:center;font-size:12px}
+.week b{display:block;width:22px;height:22px;border-radius:50%;background:var(--soft);color:#fff;font-weight:400;line-height:22px;margin-bottom:4px}
+.week b.on{background:var(--dark)}
+.sub{display:grid;grid-template-columns:34px 1fr 80px 42px;gap:10px;align-items:center;padding:5px 0}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:12px}
+.sched{overflow-x:auto}
+.days{display:grid;grid-template-columns:repeat(7,minmax(46px,1fr));text-align:center}
+.days>div{border-right:1px solid var(--line);padding:0 3px;min-height:170px}.days>div:last-child{border:0}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin:4px 0 8px}
+.today .num{background:var(--dark);color:#fff}
+.ev{display:block;width:100%;background:var(--soft);border:0;text-align:left;padding:5px 3px;margin-bottom:6px;font-size:11px;overflow-wrap:anywhere}
+.dl{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dl .d{text-align:center;border-right:1px solid var(--line);padding-right:8px;font-size:20px;line-height:1.1}.dl .d small{display:block;font-size:10px;color:var(--mut)}
+.tag{font-size:12px;border-radius:6px;padding:3px 9px;background:var(--soft)}.tag.h{background:#f5d9d3}.tag.m{background:#f8eacb}
+.center{text-align:center}
+.ring{position:relative;width:150px;height:150px;margin:0 auto 10px}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center}
+#clk{font-size:32px;font-variant-numeric:tabular-nums}
+.pad{width:100%;min-height:190px;background:#e7e8da;border:0;resize:vertical;padding:14px}
+.res{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.res a{background:var(--card);border-radius:10px;padding:10px 12px;color:inherit;text-decoration:none;font-size:14px}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:500}
+summary span{float:right;color:var(--mut)}
+h4{margin:16px 0 4px;font:600 19px var(--serif)}
+.t{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.t p{margin:0;flex:1}
+.st button{font-size:12px;padding:5px 10px;color:var(--mut)}
+.st button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+form{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+input[type=number]{width:100px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.ok{color:var(--dark)}.bad{color:var(--bad)}
+footer{text-align:center;margin-top:16px;letter-spacing:.3em;font-size:11px;color:var(--mut);text-transform:uppercase}
+[hidden]{display:none!important}
+@media (max-width:760px){.shell{grid-template-columns:minmax(0,1fr);padding:8px}aside{padding:6px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}nav button{flex-direction:column;gap:3px;justify-content:center;text-align:center;white-space:normal;font-size:11px;padding:8px 2px}input,select,textarea{font-size:16px}.motto{display:none}.hero{height:130px}.row,.row.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1><svg class="leaf" viewBox="0 0 40 70" aria-hidden="true"><path d="M30 68C18 52 12 34 16 6M16 8c-8 4-8 12-1 14 6-4 6-10 1-14zM14 28c-10 0-12 8-7 13 8 0 10-6 7-13zM18 38c10-3 15 3 12 10-8 1-12-3-12-10zM21 52c-9-1-13 5-10 11 8 1 11-4 10-11zM17 18c8-5 15-1 14 6-7 3-13 0-14-6z"/></svg><span>Rumo à Aprovação</span><svg class="leaf" viewBox="0 0 40 70" aria-hidden="true"><path d="M30 68C18 52 12 34 16 6M16 8c-8 4-8 12-1 14 6-4 6-10 1-14zM14 28c-10 0-12 8-7 13 8 0 10-6 7-13zM18 38c10-3 15 3 12 10-8 1-12-3-12-10zM21 52c-9-1-13 5-10 11 8 1 11-4 10-11zM17 18c8-5 15-1 14 6-7 3-13 0-14-6z"/></svg></h1><p>Foco • Plano • Conquista</p></header>
+<div class="shell">
+<aside>
+<nav>
+<button data-v="home" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Início</button>
+<button data-v="cont"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg>Matérias</button>
+<button data-v="agenda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button>
+<button data-v="sim"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M10 20V9M16 20v-9M21 20V4"/></svg>Simulados</button>
+<button data-v="red"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>Redações</button>
+<button data-v="info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Prova e backup</button>
+</nav>
+<div class="motto"><svg class="leaf" viewBox="0 0 40 70" aria-hidden="true"><path d="M30 68C18 52 12 34 16 6M16 8c-8 4-8 12-1 14 6-4 6-10 1-14zM14 28c-10 0-12 8-7 13 8 0 10-6 7-13zM18 38c10-3 15 3 12 10-8 1-12-3-12-10zM21 52c-9-1-13 5-10 11 8 1 11-4 10-11zM17 18c8-5 15-1 14 6-7 3-13 0-14-6z"/></svg><p>Disciplina hoje,<br>posse amanhã.</p><div>Foco e<br>constância ✦</div></div>
+</aside>
+<main style="min-width:0">
+<div id="warn" class="card bad" hidden>Este navegador não está salvando o progresso. Abra no Chrome, Edge ou Safari, fora de janela anônima.</div>
+
+<section id="home">
+<svg class="hero" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mesa de estudos com livros, planta, vela e notebook">
+<rect width="800" height="240" fill="#cdbfa6"/><rect x="24" width="230" height="170" fill="#efe3c6"/><path d="M24 120c60-40 120 10 230-30v80H24z" fill="#b9bd95"/><path d="M138 0v170M24 82h230" stroke="#a8936f" stroke-width="7"/>
+<rect y="168" width="800" height="72" fill="#a9825a"/><rect y="168" width="800" height="5" fill="#c29c72"/>
+<g fill="#6b7552"><ellipse cx="150" cy="105" rx="26" ry="12" transform="rotate(35 150 105)"/><ellipse cx="196" cy="98" rx="26" ry="12" transform="rotate(-40 196 98)"/><ellipse cx="173" cy="82" rx="12" ry="27"/><ellipse cx="150" cy="130" rx="24" ry="10"/><ellipse cx="200" cy="128" rx="24" ry="10" transform="rotate(-15 200 128)"/></g><path d="M140 134h66l-9 52h-48z" fill="#d9c3a0"/>
+<g><rect x="270" y="152" width="170" height="24" rx="3" fill="#7d6a4f"/><rect x="284" y="128" width="148" height="24" rx="3" fill="#6f7a58"/><rect x="276" y="104" width="156" height="24" rx="3" fill="#b9a582"/><rect x="292" y="82" width="132" height="22" rx="3" fill="#8a5f45"/><path d="M300 111h130M300 135h130M296 159h142M310 89h112" stroke="#f3ead8" stroke-width="4"/></g>
+<circle cx="250" cy="150" r="42" fill="#ffd27d" opacity=".28"/><rect x="232" y="146" width="36" height="42" rx="6" fill="#f2dcb0"/><path d="M250 124c9 11 7 20 0 21-7-1-9-10 0-21z" fill="#f29f3d"/>
+<path d="M520 56h200l-8 112H528z" fill="#4a4a46"/><rect x="536" y="66" width="168" height="90" fill="#eef0ea"/><path d="M550 84h90M550 100h135M550 114h120M550 128h135" stroke="#b9bdb0" stroke-width="5"/><path d="M500 168h242l18 14H482z" fill="#8d8c86"/>
+<path d="M318 214c36-22 78-22 106-6 28-16 70-16 106 6l-6 8H324z" fill="#fbf6ea"/><path d="M424 208v14M345 207h62M342 214h66M442 207h62M442 214h66" stroke="#c9bfa8" stroke-width="2"/><path d="M455 218l68-24" stroke="#33332f" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="hello"><div><h2>Bons estudos!</h2><div class="mut">Escrevente Técnico Judiciário · TJSP · <b id="days"></b></div></div><div class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="hoje"></span></div></div>
+<div class="row">
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Foco de hoje</h3><div id="tasks"></div><form class="add" id="ft"><input name="t" placeholder="Nova tarefa" maxlength="80" required><button aria-label="Adicionar">+</button></form><div class="bar"><i id="tkb"></i></div><div class="mut" id="tkn"></div></div>
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6M10 20V9M16 20v-9M21 20V4"/></svg>Progresso geral</h3><div class="big" id="all"></div><div class="mut"><span id="done"></span> tópicos · peso pelas questões</div><svg id="spark" viewBox="0 0 200 70" style="width:100%;margin-top:8px" role="img" aria-label="Evolução do progresso"></svg></div>
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-8z"/></svg>Sequência de estudos</h3><div class="big" id="streak"></div><div class="mut" id="streakt"></div><div class="week" id="wk"></div></div>
+</div>
+<div class="row two">
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg>Minhas matérias<button data-go="cont">Ver todas</button></h3><div id="subs"></div></div>
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda da semana<button data-go="agenda">Editar</button></h3><div class="sched"><div class="days" id="wkhome"></div></div></div>
+</div>
+<div class="row">
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>Próximos prazos</h3><div id="dls"></div></div>
+ <div class="card center"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cronômetro de foco</h3><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#e9e6da" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="#49532f" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div><span id="clk">25:00</span><span class="mut">Sessão de foco</span></div></div><button class="pri" id="go">▶ Iniciar</button> <button id="zero">Zerar</button></div>
+ <div class="card"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Notas rápidas</h3><textarea class="pad" id="notes" placeholder="Anote lembretes, dúvidas e artigos para revisar…"></textarea></div>
+</div>
+<div class="res">
+ <a href="https://www.vunesp.com.br" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2"/></svg> <br>Vunesp<div class="mut">Inscrição e avisos</div></a>
+ <a href="https://esaj.tjsp.jus.br/gcn-frontend-vue/legislacao/find/196070" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2"/></svg><br>Resolução 850/2021<div class="mut">Teletrabalho</div></a>
+ <a href="https://esaj.tjsp.jus.br/gcn-frontend-vue/legislacao/find/229313" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2"/></svg><br>Resolução 963/2025<div class="mut">Sistema eproc</div></a>
+ <a href="https://www.tjsp.jus.br/Download/Portal/Biblioteca/Biblioteca/Legislacao/RegimentoInternoTJSP.pdf?d=1751054637027" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2"/></svg><br>Regimento Interno<div class="mut">TJSP</div></a>
+ <a href="https://www.tjsp.jus.br/Corregedoria/Comunicados/NormasJudiciais" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M9 7l2-2a4 4 0 016 6l-2 2M15 17l-2 2a4 4 0 01-6-6l2-2"/></svg><br>Normas<div class="mut">Corregedoria</div></a>
+</div>
+</section>
+
+<section id="cont" hidden><h4>Marque a teoria já estudada</h4><p><input id="q" type="search" placeholder="Buscar tópico (ex.: crase, 312, júri)" style="width:100%"></p><div id="list"></div></section>
+
+<section id="agenda" hidden><h4>Agenda semanal</h4><div class="card"><form id="fa"><label>Dia<select name="w"><option value="0">Segunda</option><option value="1">Terça</option><option value="2">Quarta</option><option value="3">Quinta</option><option value="4">Sexta</option><option value="5">Sábado</option><option value="6">Domingo</option></select></label><label>Horário<input type="time" name="h" required></label><label style="flex:1 1 180px">O que estudar<input name="t" maxlength="50" required></label><button class="pri">Adicionar</button></form><p class="mut">Os horários se repetem toda semana. Toque em um item para excluir.</p></div><div class="card sched" style="margin-top:10px"><div class="days" id="wkfull"></div></div></section>
+
+<section id="sim" hidden><h4>Registrar simulado (acertos)</h4><div class="card"><form id="fs"><label>Data<input type="date" name="d" required></label><label>Português (16)<input type="number" name="a" min="0" max="16" required></label><label>Direito (30)<input type="number" name="b" min="0" max="30" required></label><label>Gerais (24)<input type="number" name="c" min="0" max="24" required></label><button class="pri">Salvar</button></form><p class="mut">Mínimo do edital: 8 em Português, 15 em Direito e 35 no total. Passar do mínimo não garante a correção da redação: depende da classificação na circunscrição.</p></div><div class="card" style="margin-top:10px;overflow-x:auto"><table><thead><tr><th>Data</th><th>Port.</th><th>Direito</th><th>Gerais</th><th>Total</th><th>Situação</th><th></th></tr></thead><tbody id="ts"></tbody></table></div></section>
+
+<section id="red" hidden><h4>Registrar redação</h4><div class="card"><form id="fr"><label>Data<input type="date" name="d" required></label><label style="flex:1 1 200px">Tema<input name="t" required></label><label>Nota (0–40)<input type="number" name="n" min="0" max="40" step="0.1" required></label><button class="pri">Salvar</button></form><p class="mut">Mínimo: 24 pontos (19,2 para vagas reservadas). Com 7 linhas ou menos é zerada; com 20 ou menos não alcança nota máxima em língua e coesão.</p></div><div class="card" style="margin-top:10px;overflow-x:auto"><table><thead><tr><th>Data</th><th>Tema</th><th>Nota</th><th></th></tr></thead><tbody id="tr"></tbody></table></div></section>
+
+<section id="info" hidden><h4>A prova</h4><div class="card">70 questões de múltipla escolha (5 alternativas, mesmo peso) e 1 redação, em até 5 horas. Prova prevista para 14/03/2027.<br><span class="mut">Legislação cobrada com as alterações vigentes até a publicação do edital. Confira sempre o edital oficial.</span></div><h4>Cópia de segurança</h4><div class="card"><p class="mut" style="margin-top:0">Tudo fica salvo só neste navegador. Para guardar ou mudar de aparelho, gere o código e cole no outro para restaurar.</p><textarea id="bk" style="width:100%;min-height:90px" placeholder="O código aparece aqui, ou cole um código para restaurar"></textarea><p><button id="exp" class="pri">Gerar e copiar código</button> <button id="imp">Restaurar</button> <button id="rst">Zerar tudo</button></p><div id="msg" class="mut" role="status"></div></div></section>
+</main>
+</div>
+<footer>Um passo por dia, até a posse</footer>
+</div>
+<script>
+const SUBJECTS=[
+["pt","Língua Portuguesa",16,[["",["Compreensão e interpretação de textos (verbais, não verbais, literários e não literários)","Informações literais e inferências","Ponto de vista do autor","Estruturação do texto: relações entre ideias e coesão","Significação contextual de palavras e expressões","Sinônimos e antônimos","Sentido próprio e figurado","Classes de palavras: emprego e sentido","Concordância verbal e nominal","Regência verbal e nominal","Colocação pronominal","Crase","Pontuação"]]]],
+["di","Direito",30,[
+ ["Direito Penal (CP)",["Arts. 293–295: falsidade de papéis públicos","Arts. 296–305: falsidade documental","Arts. 307, 308 e 311-A: falsa identidade e fraude em certames","Arts. 312–317 e 319–327: crimes de funcionário contra a Administração","Arts. 328–333, 336 e 337: crimes de particular contra a Administração","Arts. 339–347, 357 e 359: crimes contra a Administração da Justiça"]],
+ ["Processo Penal (CPP e Lei 9.099)",["Arts. 251–258: juiz e Ministério Público","Arts. 261–267 e 274: acusado, defensor e funcionários da Justiça","Arts. 351–372: citações e intimações","Arts. 394–405: procedimento comum","Arts. 406–497: Tribunal do Júri","Arts. 531–538: procedimento sumário","Arts. 541–548: restauração de autos","Arts. 574–592: recursos em geral e recurso em sentido estrito","Arts. 593–620: apelação, julgamento nos tribunais e embargos","Arts. 621–646: revisão, recurso extraordinário e carta testemunhável","Arts. 647–667: habeas corpus","Lei 9.099/95, arts. 60–83, 88 e 89: Juizado Especial Criminal"]],
+ ["Processo Civil (CPC, Leis 9.099 e 12.153)",["Arts. 144–155: impedimento, suspeição e auxiliares da Justiça","Arts. 188–235: atos processuais (forma, tempo, lugar e prazos)","Arts. 236–275: comunicação dos atos","Arts. 294–311: tutela provisória","Arts. 318–346: petição inicial, conciliação, contestação e revelia","Arts. 347–368: saneamento e audiência de instrução","Arts. 369–484: provas","Arts. 485–512: sentença, coisa julgada e liquidação","Arts. 513–538: cumprimento de sentença","Arts. 994–1008: recursos, disposições gerais","Arts. 1009–1026: apelação, agravos e embargos de declaração","Lei 9.099/95, arts. 3º–19: Juizado Especial Cível","Lei 12.153/09: Juizados da Fazenda Pública"]],
+ ["Direito Constitucional (CF)",["Título II, Cap. I: direitos e deveres individuais e coletivos","Título II, Cap. II: direitos sociais","Título II, Cap. III: nacionalidade","Título III, Cap. VII, Seções I e II: Administração Pública e servidores","Art. 92: órgãos do Poder Judiciário"]],
+ ["Direito Administrativo",["Lei 10.261/68 (Estatuto), arts. 1º–46","Lei 10.261/68, arts. 47–86","Lei 10.261/68, arts. 171–175","Lei 10.261/68, arts. 239–250: petição, deveres, proibições e responsabilidades","Lei 10.261/68, arts. 251–323: penalidades, processo disciplinar e revisão","Lei 8.429/92: Improbidade Administrativa"]],
+ ["Legislação Interna",["Resolução TJSP 850/2021: teletrabalho","Resolução TJSP 963/2025: sistema eproc","LC 1.111/2010: plano de cargos e carreiras","Regimento Interno do TJSP","Normas da Corregedoria, Tomo I, Cap. II: Seção I, subseções I e II","Normas, Tomo I, Cap. III: Seções I, II, V, VI e VII","Normas, Tomo I, Cap. III: Seção VIII, subseções I, II e III","Normas, Tomo I, Cap. III: Seções IX a XIX","Normas, Tomo I, Cap. XI: Seções I a VII"]]]],
+["at","Atualidades",4,[["",["Fatos políticos, econômicos, sociais e culturais (a partir do 1º semestre de 2026)","Lei 13.146/2015 (Pessoa com Deficiência), arts. 1º–13 e 34–38"]]]],
+["ma","Matemática",4,[["",["Operações com números reais","MMC e MDC","Razão e proporção","Porcentagem","Regra de três simples e composta","Média aritmética simples e ponderada","Juros simples","Equações do 1º e 2º graus","Sistema de equações do 1º grau","Grandezas: tabelas e gráficos","Sistemas de medidas","Geometria: perímetro, área, volume, ângulos e Pitágoras","Resolução de situações-problema"]]]],
+["in","Informática",9,[["",["Windows 10 ou superior: pastas, arquivos, atalhos, área de transferência, menus e programas","Word: edição, formatação, tabelas, quebras, numeração, índices e objetos","Excel: células, fórmulas, funções, macros, gráficos, dados externos e classificação","Correio eletrônico: mensagens e anexos","Internet: navegação, URL, links, busca e impressão","Teams: chats, chamadas, grupos, reuniões, gravação e trabalho em equipe","OneDrive: armazenamento e compartilhamento"]]]],
+["rl","Raciocínio Lógico",7,[["",["Relações arbitrárias entre pessoas, lugares, coisas e eventos","Estruturas lógicas","Lógica de argumentação","Diagramas lógicos","Sequências numéricas e figurais"]]]]
+];
+const KEY="tjsp-escrevente-2026",$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{},arr=v=>Array.isArray(v)?v:[];
+const clean=o=>{o=obj(o);return{marks:obj(o.marks),sim:arr(o.sim),red:arr(o.red),tasks:arr(o.tasks),plan:arr(o.plan),notes:typeof o.notes==="string"?o.notes:"",days:obj(o.days),hist:obj(o.hist)}};
+let S=clean();
+try{S=clean(JSON.parse(localStorage.getItem(KEY)));localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("#warn").hidden=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$("#warn").hidden=false}}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const br=d=>String(d).split("-").reverse().join("/");
+const studied=()=>{S.days[ymd(new Date())]=1};
+function go(v){$$("main>section").forEach(s=>s.hidden=s.id!==v);$$("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
+$$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+const meta=[];
+SUBJECTS.forEach(([id,name,qs,groups])=>{
+ const d=el("details",null,"card"),sm=el("summary",name+" · "+qs+" questões"),pc=el("span");sm.append(pc);d.append(sm);
+ const ids=[];let n=0;
+ groups.forEach(([g,topics])=>{
+  const wrap=el("div",null,"g");if(g)wrap.append(el("h4",g));
+  topics.forEach(t=>{
+   const tid=id+n++;ids.push(tid);
+   const row=el("div",null,"t"),st=el("div",null,"st"),b=el("button","Teoria");row.dataset.s=(name+" "+g+" "+t).toLowerCase();
+   b.dataset.id=tid;b.onclick=()=>{S.marks[tid]=(S.marks[tid]||0)^1;if(S.marks[tid]&1)studied();paint();track()};
+   st.append(b);row.append(el("p",t),st);wrap.append(row)});
+  d.append(wrap)});
+ $("#list").append(d);
+ const line=el("div",null,"sub"),bar=el("div",null,"bar"),fill=el("i"),v=el("span");bar.append(fill);line.append(el("span",id.toUpperCase(),"dot"),el("span",name),bar,v);$("#subs").append(line);
+ meta.push({qs,ids,pc,v,fill,d});
+});
+const progress=()=>meta.reduce((a,m)=>a+m.ids.filter(i=>S.marks[i]&1).length/m.ids.length*m.qs,0)/70*100;
+function track(){S.hist[ymd(new Date())]=Math.round(progress()*10)/10;save();spark()}
+function spark(){
+ let v=Object.keys(S.hist).sort().slice(-14).map(k=>+S.hist[k]||0);
+ if(!v.length)v=[progress()];if(v.length<2)v=[0,v[0]];
+ const max=Math.max(5,...v),pts=v.map((y,i)=>(i/(v.length-1)*200).toFixed(1)+","+(66-y/max*60).toFixed(1)).join(" ");
+ $("#spark").innerHTML='<polygon points="0,70 '+pts+' 200,70" fill="#7f87692b"/><polyline points="'+pts+'" fill="none" stroke="#49532f" stroke-width="1.5"/>';
+}
+function rows(list,body,cells){
+ body.textContent="";
+ if(!list.length){const tr=el("tr"),td=el("td","Nenhum registro ainda.","mut");td.colSpan=7;tr.append(td);body.append(tr);return}
+ list.forEach((r,i)=>{const tr=el("tr");cells(r).forEach(([t,c])=>tr.append(el("td",t,c)));
+  const td=el("td"),b=el("button","×","x");b.setAttribute("aria-label","Excluir");let armed=false;
+  b.onclick=()=>{if(!armed){armed=true;b.textContent="Excluir?";return}list.splice(i,1);save();paint()};
+  td.append(b);tr.append(td);body.append(tr)});
+}
+function weekGrid(box,editable){
+ const now=new Date(),mon=add(now,-((now.getDay()+6)%7));box.textContent="";
+ ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach((n,w)=>{
+  const day=add(mon,w),col=el("div",null,ymd(day)===ymd(now)?"today":"");
+  col.append(el("div",n,"mut"),el("span",day.getDate(),"num"));
+  S.plan.filter(p=>p.w===w).sort((a,b)=>String(a.h).localeCompare(b.h)).forEach(p=>{
+   const b=el("button",null,"ev");b.append(el("div",p.t),el("div",p.h,"mut"));let armed=false;
+   b.onclick=()=>{if(!editable){go("agenda");return}if(!armed){armed=true;b.append(el("div","Excluir?","bad"));return}S.plan.splice(S.plan.indexOf(p),1);save();paint()};
+   col.append(b)});
+  box.append(col)});
+}
+function paint(){
+ const now=new Date(),today=ymd(now);
+ $$(".st button").forEach(b=>b.setAttribute("aria-pressed",!!(S.marks[b.dataset.id]&1)));
+ let done=0,count=0;
+ meta.forEach(m=>{const got=m.ids.filter(i=>S.marks[i]&1).length,p=Math.round(got/m.ids.length*100)+"%";done+=got;count+=m.ids.length;m.pc.textContent=m.v.textContent=p;m.fill.style.width=p});
+ $("#all").textContent=Math.round(progress())+"%";$("#done").textContent=done+" de "+count;
+
+ const list=S.tasks.filter(t=>t.d===today||!t.ok);$("#tasks").textContent="";
+ if(!list.length)$("#tasks").append(el("div","O que você vai estudar hoje?","mut"));
+ list.forEach(t=>{const li=el("div",null,"li"),c=el("button",t.ok?"✓":"","chk"),x=el("button","×","x");
+  c.setAttribute("aria-pressed",!!t.ok);c.setAttribute("aria-label","Concluir "+t.t);x.setAttribute("aria-label","Excluir "+t.t);
+  c.onclick=()=>{t.ok=!t.ok;if(t.ok){t.d=ymd(new Date());studied()}save();paint()};
+  x.onclick=()=>{S.tasks.splice(S.tasks.indexOf(t),1);save();paint()};
+  li.append(c,el("span",t.t),x);$("#tasks").append(li)});
+ const ok=list.filter(t=>t.ok).length;$("#tkb").style.width=(list.length?ok/list.length*100:0)+"%";$("#tkn").textContent=ok+"/"+list.length+" concluídas";
+
+ let n=0,d=S.days[today]?now:add(now,-1);while(S.days[ymd(d)]){n++;d=add(d,-1)}
+ $("#streak").textContent=n;$("#streakt").textContent=n===1?"dia seguido":"dias seguidos";
+ const mon=add(now,-((now.getDay()+6)%7));$("#wk").textContent="";
+ "STQQSSD".split("").forEach((l,i)=>{const c=el("div"),on=S.days[ymd(add(mon,i))];c.append(el("b",on?"✓":"",on?"on":""),el("span",l));$("#wk").append(c)});
+
+ weekGrid($("#wkhome"),false);weekGrid($("#wkfull"),true);
+
+ const left=s=>{const[y,m,d]=s.split("-");return Math.round((Date.UTC(y,m-1,d)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)};
+ const next=[["2026-12-10","Fim das inscrições"],["2026-12-11","Vencimento do boleto"],["2027-01-07","Resultado: cotas e condição especial"],["2027-03-14","Prova objetiva e redação"],["2027-03-17","Gabarito"]].filter(x=>left(x[0])>=0).slice(0,4);
+ $("#dls").textContent=next.length?"":"Sem prazos futuros no edital.";
+ next.forEach(([date,title])=>{const k=left(date),row=el("div",null,"dl"),a=el("div",null,"d"),b=el("div");
+  a.append(el("small",["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"][+date.slice(5,7)-1]),el("span",date.slice(8)));
+  b.append(el("div",title),el("div",k===0?"É hoje":k===1?"Falta 1 dia":"Faltam "+k+" dias","mut"));
+  row.append(a,b,el("span",k<=7?"Urgente":k<=45?"Em breve":"No prazo","tag"+(k<=7?" h":k<=45?" m":"")));$("#dls").append(row)});
+
+ const p=left("2027-03-14");$("#days").textContent=p>1?"faltam "+p+" dias para a prova":p===1?"a prova é amanhã":p===0?"a prova é hoje":"prova realizada";
+ $("#hoje").textContent=now.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+ if(document.activeElement!==$("#notes"))$("#notes").value=S.notes;
+ rows(S.sim,$("#ts"),r=>{const t=r.a+r.b+r.c,k=r.a>=8&&r.b>=15&&t>=35;return[[br(r.d)],[r.a],[r.b],[r.c],[t+"/70"],[k?"Atingiu o mínimo":"Abaixo do mínimo",k?"ok":"bad"]]});
+ rows(S.red,$("#tr"),r=>[[br(r.d)],[r.t],[String(r.n).replace(".",","),r.n>=24?"ok":"bad"]]);
+ spark();
+}
+const LEN=25*60;let rest=LEN,end=0,timer=0;
+function clock(){$("#clk").textContent=String(Math.floor(rest/60)).padStart(2,"0")+":"+String(rest%60).padStart(2,"0");$("#arc").setAttribute("stroke-dasharray",((LEN-rest)/LEN*100)+" 100");$("#arc").style.opacity=rest<LEN?1:0}
+function stop(){clearInterval(timer);timer=0;$("#go").textContent="▶ Iniciar"}
+function tick(){rest=Math.max(0,Math.round((end-Date.now())/1000));clock();if(!rest){stop();studied();save();paint();$("#go").textContent="✓ Concluída · nova sessão"}}
+$("#go").onclick=()=>{if(timer){tick();stop();return}if(!rest)rest=LEN;end=Date.now()+rest*1000;timer=setInterval(tick,500);$("#go").textContent="❚❚ Pausar";clock()};
+$("#zero").onclick=()=>{stop();rest=LEN;clock()};
+$("#notes").oninput=e=>{S.notes=e.target.value;save()};
+$("#q").oninput=e=>{const q=e.target.value.trim().toLowerCase();
+ meta.forEach(m=>{let any=false;m.d.querySelectorAll(".g").forEach(g=>{let a=false;g.querySelectorAll(".t").forEach(r=>{const h=r.dataset.s.includes(q);r.hidden=!h;a=a||h});g.hidden=!a;any=any||a});m.d.hidden=!any;m.d.open=!!q&&any})};
+function form(id,fn){$(id).onsubmit=e=>{e.preventDefault();fn(e.target.elements);save();e.target.reset();paint()}}
+form("#ft",f=>S.tasks.push({t:f.t.value.trim(),d:ymd(new Date()),ok:false}));
+form("#fa",f=>S.plan.push({w:+f.w.value,h:f.h.value,t:f.t.value.trim()}));
+form("#fs",f=>S.sim.push({d:f.d.value,a:+f.a.value,b:+f.b.value,c:+f.c.value}));
+form("#fr",f=>S.red.push({d:f.d.value,t:f.t.value,n:+f.n.value}));
+$("#exp").onclick=async()=>{const t=$("#bk");t.value=JSON.stringify(S);t.select();try{await navigator.clipboard.writeText(t.value);$("#msg").textContent="Código copiado."}catch(e){$("#msg").textContent="Código selecionado: copie manualmente."}};
+$("#imp").onclick=()=>{try{const o=JSON.parse($("#bk").value);if(!o||!o.marks)throw 0;S=clean(o);save();paint();$("#msg").textContent="Progresso restaurado."}catch(e){$("#msg").textContent="Código inválido. Cole o código completo."}};
+let arm=false;$("#rst").onclick=e=>{if(!arm){arm=true;e.target.textContent="Clique de novo para apagar tudo";return}arm=false;e.target.textContent="Zerar tudo";S=clean();save();paint();$("#msg").textContent="Tudo zerado."};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)paint()});
+clock();paint();
+</script>
+</body>
+</html>
