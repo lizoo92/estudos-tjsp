@@ -50,7 +50,9 @@ a{-webkit-tap-highlight-color:transparent}
 .t1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:800;letter-spacing:-.025em;color:var(--fg)}
 .t2{font-size:clamp(1.05rem,3vw,1.5rem);font-weight:300;letter-spacing:.02em;color:var(--accent)}
 .chip{display:inline-flex;flex-direction:column;gap:1px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.82rem;color:var(--muted);text-align:right}
-.themebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-size:.88rem;font-weight:600}
+.themebtn{display:inline-flex;min-height:44px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);gap:2px}
+.themebtn span{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:7px;color:var(--muted);font-size:.84rem;font-weight:600}
+.themebtn span.on{background:var(--accent);color:var(--on-accent)}
 .themebtn svg{width:18px;height:18px}
 .tright{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
 .chip b{color:var(--fg);font-weight:600;font-size:.92rem}
@@ -254,7 +256,7 @@ textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line)
   .card{grid-template-columns:40px 1fr;gap:10px}
   .q{padding:13px}
 }
-@media (max-width:640px){.tright{width:100%;flex-wrap:nowrap}.themebtn{padding:8px 12px;font-size:.84rem}.themebtn svg{width:16px;height:16px}.chip{flex:1;min-width:0;padding:6px 10px;font-size:.74rem}.chip b{font-size:.8rem}.charts{gap:8px}.chart{padding:12px}.chart .cap{font-size:.72rem}.kpi b{font-size:1.5rem}.kpi{padding:12px}.top{padding-block:18px 12px}}
+@media (max-width:640px){.tright{width:100%;flex-wrap:nowrap}.themebtn span{padding:0 9px;font-size:.8rem}.themebtn svg{width:16px;height:16px}.chip{flex:1;min-width:0;padding:6px 10px;font-size:.74rem}.chip b{font-size:.8rem}.charts{gap:8px}.chart{padding:12px}.chart .cap{font-size:.72rem}.kpi b{font-size:1.5rem}.kpi{padding:12px}.top{padding-block:18px 12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -263,7 +265,7 @@ textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line)
 <body>
 <header class="wrap top" id="painel">
   <h1><span class="t1">ATUALIDADES</span><span class="t2">TJSP · Escrevente · 2026</span></h1>
-  <div class="tright"><button type="button" class="themebtn" id="themeBtn" aria-label="Alternar entre modo dia e noite"></button><div class="chip" aria-live="polite"><b id="hoje">–</b><span>Prova prevista em 14/03/2027</span></div></div>
+  <div class="tright"><button type="button" class="themebtn" id="themeBtn" aria-label="Alternar entre dia e noite"></button><div class="chip" aria-live="polite"><b id="hoje">–</b><span>Prova prevista em 14/03/2027</span></div></div>
 </header>
 
 <nav class="nav" aria-label="Seções"><div class="wrap">
@@ -409,7 +411,8 @@ try{theme=localStorage.getItem("atualidades-tema")}catch(e){}
 if(theme!=="dark"&&theme!=="light")theme=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
 function applyTheme(){
   document.documentElement.setAttribute("data-theme",theme);
-  $("#themeBtn").innerHTML=(theme==="dark"?SUN+"Modo dia":MOON+"Modo noite");
+  $("#themeBtn").innerHTML='<span class="'+(theme==="light"?"on":"")+'">'+SUN+"Dia</span><span class=\""+(theme==="dark"?"on":"")+"\">"+MOON+"Noite</span>";
+  $("#themeBtn").setAttribute("aria-pressed",theme==="dark"?"true":"false");
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",theme==="dark"?"#0A1B3F":"#FFFFFF");
 }
 $("#themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem("atualidades-tema",theme)}catch(e){}applyTheme()});
